@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; connect-src * data: blob:; media-src * blob:; img-src * data: blob:;">
+<title>SmartFace Attendance</title>
+<link rel="stylesheet" href="css/styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="brand" style="border:none;justify-content:center;padding:0 0 18px;">
+      <div class="logo">🛡️</div>
+      <div>
+        <div class="title">SmartFace</div>
+        <div class="subtitle">AI Attendance System</div>
+      </div>
+    </div>
+    <div class="form-row"><label>Username</label><input id="loginUsername" placeholder="admin" /></div>
+    <div class="form-row"><label>Password</label><input id="loginPassword" type="password" placeholder="••••••••" /></div>
+    <div class="form-row"><label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);"><input type="checkbox" id="loginRemember" /> Remember me on this device</label></div>
+    <div id="loginError" class="login-error"></div>
+    <button class="btn" id="loginBtn" style="width:100%;">Sign In</button>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">🛡️</div>
+      <div>
+        <div class="title">SmartFace</div>
+        <div class="subtitle">AI Attendance System</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-item" data-page="dashboard" data-roles="administrator,hod,principal,faculty"><span class="icon">📊</span>Dashboard</div>
+      <div class="nav-item" data-page="myattendance" data-roles="student"><span class="icon">🙋</span>My Attendance</div>
+      <div class="nav-item" data-page="students" data-roles="administrator,hod,principal,faculty"><span class="icon">🎓</span>Students</div>
+      <div class="nav-item" data-page="faculty" data-roles="administrator,hod,principal"><span class="icon">👤</span>Faculty</div>
+      <div class="nav-item" data-page="departments" data-roles="administrator,hod,principal"><span class="icon">🏛️</span>Departments</div>
+      <div class="nav-item" data-page="classrooms" data-roles="administrator,hod,principal,faculty"><span class="icon">🏫</span>Classrooms</div>
+      <div class="nav-item" data-page="attendance" data-roles="administrator,hod,principal,faculty"><span class="icon">📷</span>Attendance</div>
+      <div class="nav-item" data-page="visitors" data-roles="administrator,hod,principal,faculty"><span class="icon">🪪</span>Visitors</div>
+      <div class="nav-item" data-page="reports" data-roles="administrator,hod,principal,faculty"><span class="icon">📄</span>Reports</div>
+      <div class="nav-item" data-page="analytics" data-roles="administrator,hod,principal"><span class="icon">📈</span>Analytics</div>
+      <div class="nav-item" data-page="notifications" data-roles="administrator,hod,principal,faculty,student"><span class="icon">🔔</span>Notifications</div>
+      <div class="nav-item" data-page="users" data-roles="administrator"><span class="icon">🔑</span>Users</div>
+      <div class="nav-item" data-page="settings" data-roles="administrator"><span class="icon">⚙️</span>Settings</div>
+      <div class="nav-item" data-page="logs" data-roles="administrator"><span class="icon">🗒️</span>System Logs</div>
+      <div class="nav-item" data-page="backup" data-roles="administrator"><span class="icon">☁️</span>Backup &amp; Restore</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar-sm" id="footerAvatar">A</div>
+      <div style="flex:1;">
+        <div class="name" id="footerName">Admin</div>
+        <div class="role" id="footerRole">● Online</div>
+      </div>
+      <div class="icon-btn" id="logoutBtn" title="Log out">⏻</div>
+    </div>
+  </aside>
+
+  <header class="topbar">
+    <div class="search-box" style="position:relative;">
+      🔍 <input id="globalSearch" placeholder="Search students, faculty, classrooms..." autocomplete="off" />
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    <div class="topbar-right">
+      <div class="icon-btn">🔔<span class="badge" id="notifBadge">0</span></div>
+      <div class="icon-btn">✉️</div>
+      <div class="profile-chip">
+        <div class="avatar-sm" id="topAvatar">A</div>
+        <div>
+          <div class="name" id="topName">Admin</div>
+          <div class="role" id="topRole">Administrator</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content" id="content"></main>
+</div>
+
+
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/faceEngine.js"></script>
+<script src="pages/dashboard.js"></script>
+<script src="pages/students.js"></script>
+<script src="pages/faculty.js"></script>
+<script src="pages/departments.js"></script>
+<script src="pages/classrooms.js"></script>
+<script src="pages/attendance.js"></script>
+<script src="pages/reports.js"></script>
+<script src="pages/analytics.js"></script>
+<script src="pages/notifications.js"></script>
+<script src="pages/settings.js"></script>
+<script src="pages/logs.js"></script>
+<script src="pages/backup.js"></script>
+<script src="pages/users.js"></script>
+<script src="pages/myattendance.js"></script>
+<script src="pages/visitors.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

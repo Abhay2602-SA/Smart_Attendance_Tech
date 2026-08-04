@@ -1,0 +1,33 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c6bff"/>
+      <stop offset="100%" stop-color="#4c3fc4"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e7ebf3"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- Shield -->
+  <path d="M256 96 L368 136 V248 C368 328 320 384 256 416 C192 384 144 328 144 248 V136 Z"
+        fill="url(#shield)" stroke="#3a2f9e" stroke-width="6"/>
+
+  <!-- Face-scan corner brackets, centered inside the shield -->
+  <g stroke="#4c3fc4" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M198 196 V172 A16 16 0 0 1 214 156 H238"/>
+    <path d="M314 196 V172 A16 16 0 0 1 298 156 H274"/>
+    <path d="M198 288 V312 A16 16 0 0 1 214 328 H238"/>
+    <path d="M314 288 V312 A16 16 0 0 1 298 328 H274"/>
+  </g>
+
+  <!-- Simplified face -->
+  <circle cx="256" cy="216" r="28" fill="#7c6bff"/>
+  <path d="M206 292 C206 256 227 236 256 236 C285 236 306 256 306 292" fill="#7c6bff"/>
+
+  <!-- Scan line -->
+  <rect x="188" y="240" width="136" height="6" rx="3" fill="#22c55e"/>
+</svg>
